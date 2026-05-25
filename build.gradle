@@ -1,0 +1,46 @@
+/*
+ * Gradle build example for Java Developer Portal.
+ * Use alongside Maven 3.8.8, or run Gradle-only tasks from this file.
+ */
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+description = 'Java Developer Portal Maven 3.8.8 - beginner examples and DSA basics'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+application {
+    mainClass = 'com.example.HelloWorld'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Run a specific example: gradlew runExample -PmainClass=com.example.BinarySearch
+tasks.register('runExample', JavaExec) {
+    group = 'application'
+    description = 'Run a specific main class. Example: gradlew runExample -PmainClass=com.example.HelloWorld'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = project.hasProperty('mainClass') ? project.property('mainClass') : 'com.example.HelloWorld'
+}
